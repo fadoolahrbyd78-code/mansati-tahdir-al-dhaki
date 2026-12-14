@@ -67,3 +67,24 @@ $("savedList").addEventListener("click",e=>{
 });
 $("lessonForm").addEventListener("reset",()=>setTimeout(()=>{},0));
 renderSaved();
+async function testSupabaseConnection() {
+  const status = document.createElement("div");
+  status.style.cssText = "padding:12px;margin:12px;border-radius:8px;background:#eee;color:#222;text-align:center;";
+  status.textContent = "جارٍ اختبار الاتصال بقاعدة البيانات...";
+  document.body.prepend(status);
+
+  try {
+    const { error } = await supabase
+      .from("physics_references")
+      .select("id")
+      .limit(1);
+
+    if (error) throw error;
+
+    status.textContent = "نجح الاتصال بقاعدة البيانات.";
+  } catch (error) {
+    status.textContent = "تعذر الاتصال: " + error.message;
+  }
+}
+
+testSupabaseConnection();
