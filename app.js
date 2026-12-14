@@ -1,3 +1,6 @@
+const SUPABASE_URL = "https://uvpxmoghoaxzjpibonvx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_X0B_JyVL8E-CXfi_D2gSlQ_xisc5fCb";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
 const fields = ["teacher","grade","unit","lesson","week","periods","date","duration","cognitive","skills","affective","intro","explanation","activity","assessment","homework"];
 const STORE = "mansati_lessons_v1";
